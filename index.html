@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection - AI Powered</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="features.css">
+</head>
+<body>
+    <!-- Background Blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span>
+    </button>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-card">
+            <div class="hero-icon">🤖</div>
+            <div class="hero-title">
+                Fake News Detection
+            </div>
+            <p class="hero-subtitle">Advanced AI-powered analysis to verify news authenticity and detect misinformation in real-time</p>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="feature-grid">
+            <div class="feature-card active" onclick="setMode('text')">
+                <div class="feature-icon">📝</div>
+                <div class="feature-title">Text Analysis</div>
+            </div>
+            <div class="feature-card" onclick="setMode('url')">
+                <div class="feature-icon">🔗</div>
+                <div class="feature-title">URL Check</div>
+            </div>
+            <div class="feature-card" onclick="showHistory()">
+                <div class="feature-icon">📊</div>
+                <div class="feature-title">History</div>
+            </div>
+        </div>
+
+        <!-- Input Section -->
+        <div class="input-card" id="textMode">
+            <div class="input-header">
+                <label class="input-label">📝 Enter News Article for Analysis</label>
+                <div class="input-stats">
+                    <span id="charCount">0</span> characters • <span id="wordCount">0</span> words
+                </div>
+            </div>
+            <textarea 
+                id="newsInput" 
+                placeholder="Paste your news article here...
+
+Example: Scientists at MIT have developed a breakthrough technology that could revolutionize renewable energy. The research was published in Nature journal after peer review and shows promising results for clean energy adoption."
+            ></textarea>
+            
+            <!-- Sample Buttons -->
+            <div class="sample-buttons">
+                <button class="sample-btn real-btn" onclick="loadRealNews()">✅ Try Real News</button>
+                <button class="sample-btn fake-btn" onclick="loadFakeNews()">⚠️ Try Fake News</button>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="analyze-btn primary" onclick="analyzeNews()">
+                    <span id="btnText">🔍 Analyze News</span>
+                    <div id="spinner" class="spinner" style="display: none;"></div>
+                </button>
+                <button class="analyze-btn secondary" onclick="clearInput()">
+                    🗑️ Clear
+                </button>
+            </div>
+        </div>
+
+        <!-- URL Mode -->
+        <div class="input-card" id="urlMode" style="display: none;">
+            <label class="input-label">🔗 Enter News URL for Verification</label>
+            <input type="url" id="urlInput" placeholder="https://example.com/news-article">
+            <button class="analyze-btn primary" onclick="analyzeURL()">
+                🔍 Check URL
+            </button>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultCard" class="result-card" style="display: none;">
+            <div id="resultBadge" class="result-badge"></div>
+            
+            <!-- Confidence Meter -->
+            <div class="confidence-section">
+                <div class="confidence-meter">
+                    <svg class="progress-ring" width="120" height="120">
+                        <circle class="progress-ring-bg" cx="60" cy="60" r="50"></circle>
+                        <circle class="progress-ring-fill" cx="60" cy="60" r="50" id="progressCircle"></circle>
+                    </svg>
+                    <div class="confidence-text">
+                        <div id="confidenceScore" class="confidence-score">0%</div>
+                        <div class="confidence-label">Confidence</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Explanation -->
+            <div class="explanation-card">
+                <div class="explanation-header">
+                    <span class="explanation-icon">🧠</span>
+                    <span class="explanation-title">AI Analysis</span>
+                </div>
+                <div id="explanationText" class="explanation-content"></div>
+            </div>
+
+            <!-- Source Credibility -->
+            <div class="credibility-card">
+                <div class="credibility-header">📰 Source Credibility</div>
+                <div class="credibility-score" id="credibilityScore">85%</div>
+            </div>
+
+            <!-- New Features -->
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Sentiment Analysis</div>
+                    <div class="feature-value" id="sentimentValue">Neutral</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-title">Bias Detection</div>
+                    <div class="feature-value" id="biasValue">Low</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📈</div>
+                    <div class="feature-title">Readability</div>
+                    <div class="feature-value" id="readabilityValue">Good</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-title">Fact Check</div>
+                    <div class="feature-value" id="factCheckValue">Verified</div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="result-actions">
+                <button class="action-btn primary" onclick="shareResult()">
+                    📤 Share Result
+                </button>
+                <button class="action-btn secondary" onclick="downloadReport()">
+                    📄 Download Report
+                </button>
+                <button class="action-btn secondary" onclick="saveToHistory()">
+                    💾 Save Analysis
+                </button>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div id="historySection" class="history-section" style="display: none;">
+            <h3>📅 Recent Analysis History</h3>
+            <div id="historyList" class="history-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
